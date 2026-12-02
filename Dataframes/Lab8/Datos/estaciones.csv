@@ -1,0 +1,16 @@
+id_estacion,nombre,distrito,capacidad
+E01,Alameda Principal,Centro,30
+E02,Plaza de la Marina,Centro,25
+E03,Muelle Uno,Centro,20
+E04,Estación María Zambrano,Centro,30
+E05,Malagueta,Este,20
+E06,Pedregalejo,Este,15
+E07,El Palo,Este,15
+E08,Teatinos - Ampliación,Teatinos,25
+E09,Bulevar Louis Pasteur,Teatinos,25
+E10,Carranque,Cruz de Humilladero,20
+E11,Martiricos,Palma-Palmilla,15
+E12,Huelin,Carretera de Cádiz,20
+E13,Misericordia,Carretera de Cádiz,15
+E14,Parque del Oeste,Carretera de Cádiz,15
+E15,Puerto de la Torre,Puerto de la Torre,10
