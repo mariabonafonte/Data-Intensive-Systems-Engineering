@@ -1,6 +1,6 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.types import StructType, StructField, StringType, IntegerType, DoubleType, DateType
-from pyspark.sql.functions import col, lower, trim, to_date
+from pyspark.sql.functions import col, lower, trim, to_date, dayofweek, month, when
 import pyspark.sql.functions as F
 
 spark = SparkSession.builder.appName("Lab8").master("local[*]").getOrCreate()
@@ -67,6 +67,34 @@ alquileres = alquileres.fillna({"distancia_km": round(media_dist,2), #2 decimale
                                 "duracion_min": int(media_dur)}) #entero
 
 
-print(alquileres.filter(col("distancia_km").isNull()).count())#0
-print(alquileres.filter(col("duracion_min").isNull()).count())#0
+print(alquileres.filter(col("distancia_km").isNull()).count(), 
+      alquileres.filter(col("duracion_min").isNull()).count())#0 0
 
+print("Usuarios sin edad:", usuarios.filter(col("edad").isNull()).count()) #Usuarios sin edad: 4
+
+#PARTE 3 · Columnas nuevas
+#3.1 hay que usar las funciones dayofweek y month de pyspark.sql.functions
+
+alquileres = alquileres.withColumn("dia_semana", dayofweek("fecha")) \
+                       .withColumn("mes", month("fecha"))
+alquileres.groupBy("mes").count().show() #mes 3: count 308, mes 4: count 289
+alquileres.orderBy("mes").show(5)
+
+#3.2 con el WHEN de la api o con el case WHEN de sql 
+alquileres = alquileres.withColumn("franja", 
+                                   when(col("hora") < 12, "mañana")
+                                   .when(col("hora") < 20, "tarde")
+                                   .otherwise("noche"))
+alquileres.groupBy("franja").count().show() #mañana: 180, tarde: 313, noche: 104
+
+alquileres.createOrReplaceTempView("alquileres")
+
+spark.sql("""
+    SELECT CASE WHEN hora < 12 THEN 'mañana'
+                WHEN hora < 20 THEN 'tarde'
+                ELSE 'noche' 
+            END AS franja_sql,
+            COUNT(*) AS n
+    FROM alquileres
+    GROUP BY franja_sql
+""").show()
