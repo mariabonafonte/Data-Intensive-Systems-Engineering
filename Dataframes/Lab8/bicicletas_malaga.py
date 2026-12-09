@@ -1,6 +1,6 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.types import StructType, StructField, StringType, IntegerType, DoubleType, DateType
-from pyspark.sql.functions import col, lower, trim, to_date, dayofweek, month, when
+from pyspark.sql.functions import col, lower, trim, to_date, dayofweek, month, when, desc
 import pyspark.sql.functions as F
 
 spark = SparkSession.builder.appName("Lab8").master("local[*]").getOrCreate()
@@ -98,3 +98,14 @@ spark.sql("""
     FROM alquileres
     GROUP BY franja_sql
 """).show()
+
+#3.3
+alquileres = alquileres.withColumn("velocidad_kmh",
+                                    F.round((col("distancia_km") / col("duracion_min"))/60, 1)).\
+                                        withColumn("coste", F.round(
+                                            when(col("tipo_bici") == "eléctrica", col("duracion_min") * 0.06)
+                                            .otherwise(col("duracion_min") * 0.03), 2))
+
+alquileres.orderBy(desc("velocidad_kmh")).select(
+    "id_alquiler", "tipo_bici", "distancia_km", "duracion_min", "velocidad_kmh", "coste"
+    ). show(5)
