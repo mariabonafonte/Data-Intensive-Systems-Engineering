@@ -1,0 +1,17 @@
+id_pelicula,titulo,director,seccion,duracion_min,pais
+P01,La luz de septiembre,Lucía Medina,Oficial,112,España
+P02,Mar de fondo,Andrés Calvo,Oficial,98,España
+P03,Los últimos veranos,Paula Herrera,Oficial,125,Argentina
+P04,Ciudad de cristal,Jorge Ibáñez,Oficial,131,México
+P05,El año del cometa,Irene Solís,Oficial,104,España
+P06,Kilómetro cero,Marcos Vidal,Zonazine,87,España
+P07,Ruido blanco,Sara Domínguez,Zonazine,92,Chile
+P08,Turno de noche,Hugo Ferrer,Zonazine,79,España
+P09,Las voces del río,Clara Montes,Documental,95,Colombia
+P10,Tierra de olivos,Pablo Ruiz,Documental,88,España
+P11,Memoria del agua,Nerea Ortiz,Documental,101,Uruguay
+P12,Cortos andaluces I,Varios,Cortometrajes,75,España
+P13,Cortos andaluces II,Varios,Cortometrajes,80,España
+P14,Después de la tormenta,Diego Navas,Oficial,140,España
+P15,Vértigo azul,Elena Castro,Zonazine,95,Perú
+P16,La casa del faro,Rubén Peña,Documental,70,España

@@ -1,0 +1,29 @@
+{"id_sesion": "S001", "id_pelicula": "P03", "sala": "Teatro Cervantes", "fecha": "2026-03-06", "hora": "22:30", "aforo": 400}
+{"id_sesion": "S002", "id_pelicula": "P11", "sala": "Albéniz 1", "fecha": "2026-03-06", "hora": "17:30", "aforo": 150}
+{"id_sesion": "S003", "id_pelicula": "P13", "sala": "Albéniz 2", "fecha": "2026-03-06", "hora": "12:00", "aforo": 100}
+{"id_sesion": "S004", "id_pelicula": "P10", "sala": "Teatro Cervantes", "fecha": "2026-03-07", "hora": "17:30", "aforo": 400}
+{"id_sesion": "S005", "id_pelicula": "P10", "sala": "Echegaray", "fecha": "2026-03-07", "hora": "17:30", "aforo": 250}
+{"id_sesion": "S006", "id_pelicula": "P08", "sala": "Echegaray", "fecha": "2026-03-08", "hora": "22:30", "aforo": 250}
+{"id_sesion": "S007", "id_pelicula": "P10", "sala": "Albéniz 1", "fecha": "2026-03-08", "hora": "17:30", "aforo": 150}
+{"id_sesion": "S008", "id_pelicula": "P15", "sala": "Teatro Cervantes", "fecha": "2026-03-09", "hora": "20:00", "aforo": 400}
+{"id_sesion": "S009", "id_pelicula": "P06", "sala": "Echegaray", "fecha": "2026-03-09", "hora": "22:30", "aforo": 250}
+{"id_sesion": "S010", "id_pelicula": "P01", "sala": "Albéniz 1", "fecha": "2026-03-09", "hora": "20:00", "aforo": 150}
+{"id_sesion": "S011", "id_pelicula": "P02", "sala": "Albéniz 2", "fecha": "2026-03-09", "hora": "22:30", "aforo": 100}
+{"id_sesion": "S012", "id_pelicula": "P08", "sala": "Echegaray", "fecha": "2026-03-10", "hora": "20:00", "aforo": 250}
+{"id_sesion": "S013", "id_pelicula": "P04", "sala": "Albéniz 1", "fecha": "2026-03-10", "hora": "20:00", "aforo": 150}
+{"id_sesion": "S014", "id_pelicula": "P09", "sala": "Albéniz 2", "fecha": "2026-03-10", "hora": "12:00", "aforo": 100}
+{"id_sesion": "S015", "id_pelicula": "P08", "sala": "Albéniz 2", "fecha": "2026-03-11", "hora": "17:30", "aforo": 100}
+{"id_sesion": "S016", "id_pelicula": "P01", "sala": "Echegaray", "fecha": "2026-03-12", "hora": "12:00", "aforo": 250}
+{"id_sesion": "S017", "id_pelicula": "P11", "sala": "Albéniz 1", "fecha": "2026-03-12", "hora": "17:30", "aforo": 150}
+{"id_sesion": "S018", "id_pelicula": "P14", "sala": "Albéniz 2", "fecha": "2026-03-12", "hora": "20:00", "aforo": 100}
+{"id_sesion": "S019", "id_pelicula": "P08", "sala": "Teatro Cervantes", "fecha": "2026-03-13", "hora": "20:00", "aforo": 400}
+{"id_sesion": "S020", "id_pelicula": "P14", "sala": "Echegaray", "fecha": "2026-03-13", "hora": "20:00", "aforo": 250}
+{"id_sesion": "S021", "id_pelicula": "P12", "sala": "Albéniz 1", "fecha": "2026-03-13", "hora": "17:30", "aforo": 150}
+{"id_sesion": "S022", "id_pelicula": "P08", "sala": "Albéniz 2", "fecha": "2026-03-13", "hora": "20:00", "aforo": 100}
+{"id_sesion": "S023", "id_pelicula": "P05", "sala": "Teatro Cervantes", "fecha": "2026-03-14", "hora": "12:00", "aforo": 400}
+{"id_sesion": "S024", "id_pelicula": "P15", "sala": "Echegaray", "fecha": "2026-03-14", "hora": "12:00", "aforo": 250}
+{"id_sesion": "S025", "id_pelicula": "P11", "sala": "Albéniz 1", "fecha": "2026-03-14", "hora": "12:00", "aforo": 150}
+{"id_sesion": "S026", "id_pelicula": "P04", "sala": "Albéniz 2", "fecha": "2026-03-14", "hora": "12:00", "aforo": 100}
+{"id_sesion": "S027", "id_pelicula": "P99", "sala": "Albéniz 2", "fecha": "2026-03-10", "hora": "23:59", "aforo": 100}
+{"id_sesion": "S028", "id_pelicula": "P99", "sala": "Albéniz 2", "fecha": "2026-03-14", "hora": "23:59", "aforo": 100}
+{"id_sesion": "S029", "id_pelicula": "P10", "sala": "Albéniz 1", "fecha": "2026-03-07", "hora": "12:00", "aforo": 150}
