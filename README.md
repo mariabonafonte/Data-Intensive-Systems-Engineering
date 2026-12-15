@@ -42,7 +42,7 @@ Assignments and labs developed throughout the course, organized by technology st
 | **LAB 9 — Festival Cine** | PySpark | 📁 [Lab9](./DataFrames/PySpark/Lab9) |
 | **Partial Exam** | DataFrames | 📁 [Exam files](./DataFrames/2-partial-exam) |
 
-Technologies used on this course: Redis, MongoDB, Python. 
+Technologies used on this course: Redis, MongoDB, Python, NumPy, Spark, Pandas.
 
 ### 👩‍💻 Author
 
