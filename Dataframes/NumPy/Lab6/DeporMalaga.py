@@ -1,12 +1,12 @@
 import pandas as pd 
 import numpy as np
-import matplotlib.pyplot as plt
 
 #PARTE 1 Carga y exploración 
 #1.1 carga ficheros y unelos en DataFrame pedidos. Fecha como índice y ordena 
 septiembre = pd.read_csv("datos/pedidos_septiembre.csv")
 octubre = pd.read_csv("datos/pedidos_octubre.csv")
 pedidos = pd.concat([septiembre, octubre])
+
 pedidos["fecha"] = pd.to_datetime(pedidos["fecha"])
 pedidos = pedidos.set_index("fecha")
 pedidos =pedidos.sort_index()
@@ -17,38 +17,6 @@ print(pedidos.head(5))
 print(pedidos.tail(3))
 print(pedidos.index)
 print(pedidos.columns)
-
-#                     id_pedido id_cliente  ... metodo_pago     estado
-#fecha                                     ...                       
-#2026-09-01 11:54:00    PD0001       C040  ...     tarjeta  entregado
-#2026-09-01 20:23:00    PD0002       C019  ...      paypal  entregado
-#2026-09-02 03:51:00    PD0003       C022  ...      paypal  entregado
-#2026-09-03 05:38:00    PD0004       C007  ...     tarjeta  entregado
-#2026-09-03 10:54:00    PD0005       C003  ...     tarjeta  entregado
-
-#[5 rows x 8 columns]
-#                    id_pedido id_cliente  ... metodo_pago     estado
-#fecha                                     ...                       
-#2026-10-31 08:14:00    PD0278       C039  ...     tarjeta  entregado
-#2026-10-31 17:25:00    PD0279       C037  ...     tarjeta  entregado
-##2026-10-31 22:39:00    PD0280       C038  ...     tarjeta   devuelto
-
-#[3 rows x 8 columns]
-#DatetimeIndex(['2026-09-01 11:54:00', '2026-09-01 20:23:00',
- #              '2026-09-02 03:51:00', '2026-09-03 05:38:00',
-  #             '2026-09-03 10:54:00', '2026-09-03 11:51:00',
-   #            '2026-09-03 18:28:00', '2026-09-03 19:00:00',
-    #           '2026-09-03 19:27:00', '2026-09-03 21:53:00',
-     #          ...
-      #         '2026-10-30 03:05:00', '2026-10-30 06:06:00',
-       #        '2026-10-30 06:26:00', '2026-10-30 12:29:00',
-        #       '2026-10-30 12:30:00', '2026-10-30 22:05:00',
-         #      '2026-10-31 04:36:00', '2026-10-31 08:14:00',
-          #     '2026-10-31 17:25:00', '2026-10-31 22:39:00'],
-           #   dtype='datetime64[us]', name='fecha', length=280, freq=None)
-#Index(['id_pedido', 'id_cliente', 'id_producto', 'hora', 'unidades',
- #      'descuento', 'metodo_pago', 'estado'],
-   #   dtype='str')
 
 
 #1.3 Estadísticas y nulos. Escribe  qué problemas ves en los datos.
@@ -61,9 +29,6 @@ print(pedidos.isnull().sum())     # energia_kwh: 6
 #PARTE 2  Limpieza y columnas nuevas
 #2.1 Muestra  pedido imposible (más de 100). cliente confirma que en realidad pidió 2: corrige y comprueba.
 print (pedidos[pedidos["unidades"] > 100])
-#                   id_pedido id_cliente  ... metodo_pago    estado
-#fecha                                     ...                      
-#2026-10-22 06:19:00    PD0237       C032  ...     tarjeta  devuelto
 fila = pedidos[pedidos["unidades"] > 100].index[0]
 pedidos.at[fila, "unidades"] = 2
 print(pedidos.loc[fila, "unidades"])#2
@@ -91,97 +56,17 @@ print(pedidos["metodo_pago"])
 print(pedidos.metodo_pago)
 print(pedidos.loc[:, ["id_producto", "unidades"]])
 
-# fecha
-#2026-09-01 11:54:00    tarjeta
-#2026-09-01 20:23:00     paypal
-#2026-09-02 03:51:00     paypal
-#2026-09-03 05:38:00    tarjeta
-#2026-09-03 10:54:00    tarjeta
-#2026-10-30 22:05:00     paypal
-#2026-10-31 04:36:00     paypal
-#2026-10-31 08:14:00    tarjeta
-#2026-10-31 17:25:00    tarjeta
-#2026-10-31 22:39:00    tarjeta
-#Name: metodo_pago, Length: 280, dtype: str
-#fecha
-#2026-09-01 11:54:00    tarjeta
-#2026-09-01 20:23:00     paypal
-#2026-09-02 03:51:00     paypal
-#2026-09-03 05:38:00    tarjeta
-#2026-09-03 10:54:00    tarjeta
-#2026-10-30 22:05:00     paypal
-#2026-10-31 04:36:00     paypal
-#2026-10-31 08:14:00    tarjeta
-#2026-10-31 17:25:00    tarjeta
-#2026-10-31 22:39:00    tarjeta
-#Name: metodo_pago, Length: 280, dtype: str
-#                    id_producto  unidades
-#fecha                                    
-#2026-09-01 11:54:00         P07         1
-#2026-09-01 20:23:00         P01         2
-#2026-09-02 03:51:00         P03         2
-#2026-09-03 05:38:00         P06         1
-#2026-09-03 10:54:00         P03         1
-#2026-10-30 22:05:00         P09         3
-#2026-10-31 04:36:00         P09         2
-#2026-10-31 08:14:00         P05         4
-#2026-10-31 17:25:00         P01         4
-#2026-10-31 22:39:00         P03         2
 
-# 3.2 Muestra posiciones 10 a 14 . ¿Cuántos pedidos hubo en la primera quincena de octubre (del 1 al 15)? Muestra  identificador y  método de pago de los pedidos del fin de semana del 12 y 13 de septiembre.
+# 3.2 Muestra posiciones 10 a 14 . ¿Cuántos pedidos hubo en la primera quincena de octubre (del 1 al 15)? 
+# Muestra  identificador y  método de pago de los pedidos del fin de semana del 12 y 13 de septiembre.
 print(pedidos[10:15])
 primera_quincena = pedidos["2026-10-01":"2026-10-15"]
 print(primera_quincena.shape)                         
 print(pedidos.loc["2026-09-12":"2026-09-13", ["id_pedido", "metodo_pago"]])
 
-#                    id_pedido id_cliente id_producto  ... metodo_pago     estado tipo_pedido
-#fecha                                                 ...                                   
-#2026-09-04 08:26:00    PD0011       C001         P09  ...     tarjeta  entregado  individual
-#2026-09-04 08:50:00    PD0012       C039         P02  ...      paypal  entregado  individual
-#2026-09-04 18:36:00    PD0013       C016         P07  ...     tarjeta  entregado      grande
-#2026-09-05 00:31:00    PD0014       C024         P10  ...      paypal  entregado      grande
-#2026-09-05 00:48:00    PD0015       C018         P10  ...     tarjeta  entregado      grande
-
-#[5 rows x 9 columns]
-#(62, 9)
-#                   id_pedido metodo_pago
-#fecha                                    
-#2026-09-12 09:07:00    PD0048      paypal
-#2026-09-12 20:14:00    PD0049      paypal
-#2026-09-13 02:39:00    PD0050     tarjeta
-#2026-09-13 04:56:00    PD0051     tarjeta
-#2026-09-13 08:40:00    PD0052     tarjeta
-#2026-09-13 08:46:00    PD0053       bizum
-#2026-09-13 14:01:00    PD0054      paypal
-#2026-09-13 16:43:00    PD0055     tarjeta
-#2026-09-13 23:38:00    PD0056     tarjeta
-
 #3.3 Selección por posición
 print(pedidos.iloc[00]) # muestra el primer pedido 
 print(pedidos.iloc[270:280, 1:4]) #los 10 últimos, solo las columnas de posiciones 1 a 3.
-
-#id_pedido          PD0001
-#id_cliente           C040
-#id_producto           P07
-#hora                   11
-#unidades                1
-#descuento             0.0
-#metodo_pago       tarjeta
-#estado          entregado
-#tipo_pedido    individual
-#Name: 2026-09-01 11:54:00, dtype: object
-#                   id_cliente id_producto  hora
-#fecha                                           
-#2026-10-30 03:05:00       C011         P07     3
-#2026-10-30 06:06:00       C024         P06     6
-#2026-10-30 06:26:00       C018         P09     6
-#2026-10-30 12:29:00       C018         P08    12
-#2026-10-30 12:30:00       C013         P02    12
-#2026-10-30 22:05:00       C028         P09    22
-#2026-10-31 04:36:00       C039         P09     4
-#2026-10-31 08:14:00       C039         P05     8
-#2026-10-31 17:25:00       C037         P01    17
-#2026-10-31 22:39:00       C038         P03    22
 
 # 3.4 Cambiar el índice, at y ordenar 
 por_id = pedidos.reset_index()
@@ -190,33 +75,6 @@ print(por_id.loc["PD0100"]) # Muestra todos los datos del pedido PD0100
 print(por_id.at["PD0100", "metodo_pago"])#y, aparte, solo su método de pago. 
 print(pedidos.sort_index(axis=1).head(3))# Muestra las 3 primeras filas de pedidos con las columnas ordenadas alfabéticamente
 print(pedidos.sort_values(by="unidades", ascending=False).head(5))# los 5 pedidos con más unidades
-
-
-#fecha          2026-09-21 20:04:00
-#id_cliente                    C009
-#id_producto                    P01
-#hora                            20
-#unidades                         1
-#descuento                     10.0
-#metodo_pago                tarjeta
-#estado                   entregado
-#tipo_pedido             individual
-#Name: PD0100, dtype: object
-#tarjeta
-#                     descuento     estado  hora  ... metodo_pago tipo_pedido  unidades
-#fecha                                            ...                                  
-#2026-09-01 11:54:00        0.0  entregado    11  ...     tarjeta  individual         1
-#2026-09-01 20:23:00       15.0  entregado    20  ...      paypal     pequeño         2
-#2026-09-02 03:51:00        0.0  entregado     3  ...      paypal     pequeño         2
-#[3 rows x 9 columns]
-#                    id_pedido id_cliente id_producto  ... metodo_pago     estado tipo_pedido
-#fecha                                                 ...                                   
-#2026-09-07 21:03:00    PD0030       C039         P10  ...     tarjeta  entregado      grande
-#2026-09-12 09:07:00    PD0048       C030         P07  ...      paypal  entregado      grande
-#2026-09-30 11:59:00    PD0145       C014         P09  ...       bizum  entregado      grande
-#2026-09-07 07:17:00    PD0025       C030         P09  ...       bizum  entregado      grande
-#2026-09-07 13:50:00    PD0026       C028         P11  ...      paypal  entregado      grande
-#[5 rows x 9 columns]
 
 #PARTE 4 · Consultas con y sin query
 # %% 4.1 Pedidos devueltos
@@ -340,19 +198,6 @@ print(c.loc[:, ["id_pedido", "id_producto", "unidades", "descuento"]])     # 9 p
 print(c.shape)
 print("Número de pedidos:", len(c))
 
-#                    id_pedido id_producto  unidades  descuento
-#fecha                                                         
-#2026-09-10 01:04:00    PD0040         P03         1       15.0
-#2026-10-05 11:25:00    PD0167         P03         4       15.0
-#2026-10-08 00:46:00    PD0180         P03         2       15.0
-#2026-10-08 00:57:00    PD0181         P03         2       15.0
-#2026-10-08 13:55:00    PD0182         P03         1       15.0
-#2026-10-26 16:07:00    PD0255         P03         1       15.0
-#2026-09-13 14:01:00    PD0054         P07         3       15.0
-#2026-09-14 20:22:00    PD0062         P07         3       15.0
-#2026-10-09 11:59:00    PD0189         P07         2       15.0
-#2026-10-19 18:31:00    PD0226         P07         5       15.0
-#Número de pedidos: 10
 
 #4.4 ¿Cuántos pedidos hizo el cliente C999? ¿Cuántos pedidos son del producto P13? (Más adelanteverás por qué son especiales.)
 print(pedidos.query("id_cliente == 'C999'").shape)    # 3
@@ -371,20 +216,7 @@ print(completo["_merge"].value_counts())
 no_catalogo = completo[completo["_merge"] == "left_only"]
 print(no_catalogo.loc[:, ["id_pedido", "id_producto", "unidades"]])
 print("Producto(s) fuera del catálogo:", no_catalogo["id_producto"].unique())
-#_merge
-#both          275
-#left_only       5
-#right_only      0
-#Name: count, dtype: int64
-#    id_pedido id_producto  unidades
-#85     PD0086         P13         3
-#138    PD0139         P13         1
-#158    PD0159         P13         4
-#177    PD0178         P13         2
-#253    PD0254         P13         2
-#Producto(s) fuera del catálogo: <StringArray>
-#['P13']
-#Length: 1, dtype: str
+
 
 #5.2 Añade a completo los datos de su cliente, también conservando todos los pedidos. 
 # ¿Cuántos pedidos se quedan sin tipo de cliente? 3
@@ -398,14 +230,7 @@ completo["importe"] = completo["unidades"] * completo["precio"] * (1 - completo[
 completo = completo.set_index("fecha")
 print(completo.head())
 
-#                    id_pedido id_cliente id_producto  ... tipo_cliente provincia  importe
-#fecha                                                 ...                                
-#2026-09-01 11:54:00    PD0001       C040         P07  ...      premium   Sevilla    19.90
-#2026-09-01 20:23:00    PD0002       C019         P01  ...     estandar    Málaga   203.83
-#2026-09-02 03:51:00    PD0003       C022         P03  ...     estandar    Málaga    49.80
-#2026-09-03 05:38:00    PD0004       C007         P06  ...     estandar   Granada    49.90
-#2026-09-03 10:54:00    PD0005       C003         P03  ...     estandar   Granada    24.90
-
+´
 #5.3 Con otra combinación, averigua qué producto del catálogo no se ha vendido ni una vez.
 derecha = pd.merge(ped, productos, on="id_producto", how="right", indicator=True)
 print(derecha[derecha["_merge"] == "right_only"].loc[:, ["id_producto", "nombre", "precio"]]) 

@@ -1,0 +1,7 @@
+id_linea,nombre,planta,fecha_instalacion,capacidad_hora
+L01,Envasado,Norte,15/03/2019,500
+L02,Etiquetado,Norte,02/09/2020,650
+L03,Mezclado,Sur,20/01/2018,300
+L04,Embotellado,Sur,11/06/2021,800
+L05,Empaquetado,Este,30/10/2022,450
+L06,Paletizado,Este,07/04/2025,200

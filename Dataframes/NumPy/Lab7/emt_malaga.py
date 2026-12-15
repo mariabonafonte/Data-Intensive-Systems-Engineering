@@ -66,10 +66,13 @@ print(viajes.isnull().sum()) # todos 0 menos retraso_min que tiene 8 nulos
 #PARTE 2  Limpieza y columnas nuevas
 #2.1 Haz viaje con retraso imposible (+ 60min). Sustituye por Null. Cuantos hay ahora en retraso_min?
 
-#2.2 Crea sin_nulos y compara nº de filas con el de viajes. rellena los nulos de retraso_min,  teniendo en cuenta que cada línea tiene su propio nivel de retraso:
+#2.2 Crea sin_nulos y compara nº de filas con el de viajes. 
+sin_nulos = viajes.dropna()
+print(viajes.shape, sin_nulos.shape) #(320 vs 311)
 
-
-# (Hecho en la pizarra)
+# Muestra los viajes sin retraso. ¿De qué líneas son?
+sin_retraso = viajes[viajes["retraso_min"].isnull()]
+print(sin_retraso)
 
 # Calcula el retraso medio de toda la columna y, recorriendo las líneas con un bucle for, el retraso medio de cada línea.
 sin_nulos = viajes.dropna()
