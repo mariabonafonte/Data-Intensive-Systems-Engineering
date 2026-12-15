@@ -34,10 +34,13 @@ Assignments and labs developed throughout the course, organized by technology st
 
 | Assignment / Lab | Framework | Folder |
 | :--- | :--- | :--- |
-| **Pandas Exercise** | Pandas | 📁 [EjercicioPandas](./DataFrames/Ejercicio%20Pandas) |
-| **Spark Exercise** | Apache Spark | 📁 [SparkInClass](./DataFrames/SparkInClass) |
-| **LAB 6 — DeporMálaga** | DataFrames | 📁 [Lab6](./DataFrames/Lab6) |
-| **LAB 7 — EMT Málaga** | DataFrames | 📁 [Lab7](./DataFrames/Lab7) |
+| **Pandas Exercise** | Pandas | 📁 [EjercicioPandas](./DataFrames/Pandas/Ejercicio%20Pandas) |
+| **Spark Exercise** | PySpark | 📁 [SparkInClass](./DataFrames/PySpark/SparkInClass) |
+| **LAB 6 — DeporMálaga** | Pandas | 📁 [Lab6](./DataFrames/Pandas/Lab6) |
+| **LAB 7 — EMT Málaga** | Pandas | 📁 [Lab7](./DataFrames/Pandas/Lab7) |
+| **LAB 8 — Bicicletas Málaga** | PySpark | 📁 [Lab8](./DataFrames/PySpark/Lab8) |
+| **LAB 9 — Festival Cine** | PySpark | 📁 [Lab9](./DataFrames/PySpark/Lab9) |
+| **Partial Exam** | DataFrames | 📁 [Exam files](./DataFrames/2-partial-exam) |
 
 Technologies used on this course: Redis, MongoDB, Python. 
 
