@@ -1,4 +1,4 @@
-# Data-Intensive-Systems-Engineering
+# Data Intensive Systems Engineering
 
 Repository containing my projects and coursework for Data-Intensive Systems Engineering university at the University of Málaga (UMA).
 
@@ -34,13 +34,13 @@ Assignments and labs developed throughout the course, organized by technology st
 
 | Assignment / Lab | Framework | Folder |
 | :--- | :--- | :--- |
-| **Pandas Exercise** | Pandas | 📁 [EjercicioPandas](./DataFrames/Pandas/Ejercicio%20Pandas) |
-| **Spark Exercise** | PySpark | 📁 [SparkInClass](./DataFrames/PySpark/SparkInClass) |
-| **LAB 6 — DeporMálaga** | Pandas | 📁 [Lab6](./DataFrames/Pandas/Lab6) |
-| **LAB 7 — EMT Málaga** | Pandas | 📁 [Lab7](./DataFrames/Pandas/Lab7) |
-| **LAB 8 — Bicicletas Málaga** | PySpark | 📁 [Lab8](./DataFrames/PySpark/Lab8) |
-| **LAB 9 — Festival Cine** | PySpark | 📁 [Lab9](./DataFrames/PySpark/Lab9) |
-| **Partial Exam** | DataFrames | 📁 [Exam files](./DataFrames/2-partial-exam) |
+| **Pandas Exercise** | Pandas | 📁 [EjercicioPandas](./Dataframes/Pandas/Ejercicio%20Pandas) |
+| **Spark Exercise** | PySpark | 📁 [SparkInClass](./Dataframes/PySpark/SparkInClass) |
+| **LAB 6 — DeporMálaga** | Pandas | 📁 [Lab6](./DataFfames/Pandas/Lab6) |
+| **LAB 7 — EMT Málaga** | Pandas | 📁 [Lab7](./Dataframes/Pandas/Lab7) |
+| **LAB 8 — Bicicletas Málaga** | PySpark | 📁 [Lab8](./Dataframes/PySpark/Lab8) |
+| **LAB 9 — Festival Cine** | PySpark | 📁 [Lab9](./Dataframes/PySpark/Lab9) |
+| **Partial Exam** | DataFrames | 📁 [Exam files](./Dataframes/2-partial-exam) |
 
 Technologies used on this course: Redis, MongoDB, Python, NumPy, Spark, Pandas.
 
